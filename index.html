@@ -138,6 +138,10 @@
             animation-delay: 1s;
         }
 
+        .game-card:nth-child(4) .game-icon {
+            animation-delay: 1.5s;
+        }
+
         .game-title {
             font-size: clamp(20px, 4vw, 28px);
             color: #ff00ff;
@@ -332,6 +336,26 @@
                 </div>
                 <a href="thexder.html" class="play-button">Play Now</a>
             </div>
+            
+            <div class="game-card" onclick="location.href='pacman.html'">
+                <div class="game-icon">👻</div>
+                <h2 class="game-title">RETRO PACMAN 90</h2>
+                <p class="game-description">
+                    Navigate the maze and eat all the dots! Avoid ghosts or power up to eat them. 
+                    Classic arcade action with progressive difficulty and power pellets.
+                </p>
+                <div class="game-stats">
+                    <div class="stat">
+                        <span class="stat-label">Type</span>
+                        <span class="stat-value">Arcade</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">High Score</span>
+                        <span class="stat-value" id="pacmanScore">0</span>
+                    </div>
+                </div>
+                <a href="pacman.html" class="play-button">Play Now</a>
+            </div>
         </div>
         
         <div class="footer">
@@ -363,10 +387,12 @@
             const blasterScore = localStorage.getItem('retroBlasterHighScore') || 0;
             const snakeScore = localStorage.getItem('retroSnakeHighScore') || 0;
             const transformerScore = localStorage.getItem('robotTransformerHighScore') || 0;
+            const pacmanScore = localStorage.getItem('retroPacmanHighScore') || 0;
             
             document.getElementById('blasterScore').textContent = blasterScore;
             document.getElementById('snakeScore').textContent = snakeScore;
             document.getElementById('transformerScore').textContent = transformerScore;
+            document.getElementById('pacmanScore').textContent = pacmanScore;
         }
 
         // Initialize
@@ -381,6 +407,8 @@
                 location.href = 'snake.html';
             } else if (e.key === '3') {
                 location.href = 'thexder.html';
+            } else if (e.key === '4') {
+                location.href = 'pacman.html';
             }
         });
     </script>
