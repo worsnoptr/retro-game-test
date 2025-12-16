@@ -134,6 +134,10 @@
             animation-delay: 0.5s;
         }
 
+        .game-card:nth-child(3) .game-icon {
+            animation-delay: 1s;
+        }
+
         .game-title {
             font-size: clamp(20px, 4vw, 28px);
             color: #ff00ff;
@@ -308,6 +312,26 @@
                 </div>
                 <a href="snake.html" class="play-button">Play Now</a>
             </div>
+            
+            <div class="game-card" onclick="location.href='thexder.html'">
+                <div class="game-icon">🤖</div>
+                <h2 class="game-title">ROBOT TRANSFORMER</h2>
+                <p class="game-description">
+                    Transform between robot and jet forms! Explore mazes, battle enemies, 
+                    and collect energy in this action-packed adventure.
+                </p>
+                <div class="game-stats">
+                    <div class="stat">
+                        <span class="stat-label">Type</span>
+                        <span class="stat-value">Action</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">High Score</span>
+                        <span class="stat-value" id="transformerScore">0</span>
+                    </div>
+                </div>
+                <a href="thexder.html" class="play-button">Play Now</a>
+            </div>
         </div>
         
         <div class="footer">
@@ -338,9 +362,11 @@
         function loadHighScores() {
             const blasterScore = localStorage.getItem('retroBlasterHighScore') || 0;
             const snakeScore = localStorage.getItem('retroSnakeHighScore') || 0;
+            const transformerScore = localStorage.getItem('robotTransformerHighScore') || 0;
             
             document.getElementById('blasterScore').textContent = blasterScore;
             document.getElementById('snakeScore').textContent = snakeScore;
+            document.getElementById('transformerScore').textContent = transformerScore;
         }
 
         // Initialize
@@ -353,6 +379,8 @@
                 location.href = 'blaster.html';
             } else if (e.key === '2') {
                 location.href = 'snake.html';
+            } else if (e.key === '3') {
+                location.href = 'thexder.html';
             }
         });
     </script>
